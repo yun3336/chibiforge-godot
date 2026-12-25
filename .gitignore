@@ -1,0 +1,7 @@
+# .godot/ and OS artifacts
+.godot/
+.import/
+*.translation
+*.uid
+.DS_Store
+Thumbs.db
