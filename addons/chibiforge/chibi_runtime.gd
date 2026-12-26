@@ -693,7 +693,7 @@ func _index_atlas() -> void:
 	if typeof(regs) == TYPE_DICTIONARY:
 		_atlas_regions = regs
 	var img := str(atlas.get("image", "character.png"))
-	if img != "":
+	if img != "" and ResourceLoader.exists("res://chibi/" + img):
 		_atlas_tex = _wrap_with_normal(img, load("res://chibi/" + img) as Texture2D)
 	_atlas_pages = []
 	var pages = atlas.get("pages", [])
@@ -703,7 +703,8 @@ func _index_atlas() -> void:
 			var t: Texture2D = _atlas_tex if i == 0 else null
 			if i > 0 and typeof(pg) == TYPE_DICTIONARY and str(pg.get("image", "")) != "":
 				var pname := str(pg.get("image", ""))
-				t = _wrap_with_normal(pname, load("res://chibi/" + pname) as Texture2D)
+				if ResourceLoader.exists("res://chibi/" + pname):
+					t = _wrap_with_normal(pname, load("res://chibi/" + pname) as Texture2D)
 			_atlas_pages.append(t)
 
 # Page texture holding a region; page 0 when the region is unknown.
